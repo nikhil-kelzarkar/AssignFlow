@@ -1,0 +1,144 @@
+================================================================================
+ASSIGNFLOW — CONFLUENCE PAGE FORMATTING PROMPT & INSTRUCTIONS
+Created by : Nikhil Kelzarkar
+================================================================================
+
+PURPOSE
+-------
+Use this file to convert any messy Confluence page (bullet lists, paragraphs,
+merged tables, screenshots, or flowcharts) into clean tables that the
+AssignFlow Chrome extension can read automatically every time you open a Jira
+Bug.
+
+
+HOW TO USE THIS PROMPT (3 STEPS)
+--------------------------------
+1. Copy everything between "START PROMPT" and "END PROMPT" below.
+2. Paste it into your preferred AI assistant, then paste your current
+   Confluence page content (raw text, copied table, notes, or attach a
+   screenshot of your flowchart/diagram) right under "SOURCE DATA".
+3. Copy the two generated tables into your Confluence page (replacing or
+   placing them above the old layout), click Publish/Update, and then click
+   Refresh in AssignFlow.
+
+
+================================================================================
+START PROMPT
+================================================================================
+
+Convert the Confluence ownership data provided below under "SOURCE DATA" into
+TWO clean, standard Confluence-compatible Markdown/HTML tables so the
+AssignFlow Chrome extension can parse them automatically with zero errors.
+
+STRICT FORMATTING RULES
+-----------------------
+1. Output EXACTLY TWO tables, with NO nested tables inside cells and NO
+   diagrams/images replacing table data.
+2. Do NOT invent names or ownership rules. If a value is missing, leave it
+   blank or use "*" as instructed below. Flag any ambiguities in a short
+   "Review Needed" list AFTER the two tables.
+3. Table 1 MUST be the Component Precedence table with these exact column
+   headers in this exact order:
+      | Rank | Component | Rationale |
+   - Rank: positive integer starting at 1 (1 = highest priority when a Jira
+     Bug has multiple Components).
+   - Component: exact Component name as shown in Jira.
+   - Rationale: short plain-text reason why this component takes priority.
+   - Do NOT include an "Assignee" or "Owner" column in Table 1.
+4. Table 2 MUST be the Assignee Matrix table with these exact column headers
+   in this exact order (keep "World Region" BEFORE "Sub-Region"):
+      | Component | World Region | Sub-Region | Primary Assignee | Backup | Team | Availability | Notes |
+   - Component: exact Component name matching Table 1 and Jira.
+   - World Region: exact Jira World Region value, OR "*" for all/global regions.
+     (Accepted wildcards: *, All, Any, Global, Default, or blank.)
+   - Sub-Region: exact Jira Sub-Region value, OR "*" for all sub-regions in
+     that World Region.
+   - Primary Assignee: full name of the primary owner (required on every row;
+     never leave blank).
+   - Backup: full name of the backup/escalation owner (leave blank if none).
+   - Team: owning squad/team name (leave blank if unknown).
+   - Availability: use "Available" by default. If the person is out of office,
+     on leave, or away, write "OOO" (the extension automatically treats values
+     containing OOO, Out, Leave, Away, No, or False as unavailable and promotes
+     the Backup).
+   - Notes: short scope notes or escalation context (no line breaks inside cells).
+5. Prefer flat, unmerged rows (repeat the Component and World Region on every
+   row) so the page stays easy to edit and audit.
+6. One assignee per cell in "Primary Assignee". If a component has multiple
+   co-owners for the same region, put the lead in "Primary Assignee" and the
+   second person in "Backup".
+7. Ensure every Component listed in Table 1 has at least ONE global fallback
+   row in Table 2 with World Region = "*" and Sub-Region = "*".
+8. Keep names consistent across every row (no abbreviations unless they match
+   Jira exactly). If Jira uses shorter codes (for example "NA" vs
+   "North America"), list those pairs under a short "Suggested Aliases" section
+   below the tables so they can be added to AssignFlow's Aliases settings.
+
+OUTPUT FORMAT
+-------------
+1. Heading: ## Component Precedence
+   Table 1 (Rank | Component | Rationale)
+2. Heading: ## Assignee Matrix
+   Table 2 (Component | World Region | Sub-Region | Primary Assignee | Backup | Team | Availability | Notes)
+3. Heading: ## Suggested Aliases (only if Jira and Confluence names differ)
+4. Heading: ## Review Needed (only if anything in SOURCE DATA was unclear,
+   conflicting, or missing a Primary Assignee)
+
+SOURCE DATA
+-----------
+[PASTE YOUR CURRENT CONFLUENCE CONTENT, TABLE, OR NOTES HERE]
+
+================================================================================
+END PROMPT
+================================================================================
+
+
+WORKING EXAMPLE OF EXTENSION-READABLE TABLES
+--------------------------------------------
+
+## Component Precedence
+
+| Rank | Component | Rationale |
+| 1 | Security & Auth | Security vulnerabilities and auth failures always route first |
+| 2 | Payments | Revenue-impacting billing and checkout bugs |
+| 3 | Core Platform | General UI, API, and platform defects |
+
+## Assignee Matrix
+
+| Component | World Region | Sub-Region | Primary Assignee | Backup | Team | Availability | Notes |
+| Security & Auth | NA | US | Priya Nair | David Kim | SecOps NA | Available | Primary SSO and IAM owner |
+| Security & Auth | NA | * | David Kim | Priya Nair | SecOps NA | Available | Regional fallback for NA |
+| Security & Auth | * | * | Elena Gomez | Priya Nair | Global Security | Available | Global fallback |
+| Payments | EMEA | UK | Sam Patel | Hannah Cho | Billing EMEA | OOO | Returns next Monday |
+| Payments | * | * | Hannah Cho | Sam Patel | Billing Global | Available | Global fallback |
+| Core Platform | * | * | Alex Rivera | Jordan Lee | Core Eng | Available | Global fallback |
+
+
+COMMON PITFALLS TO AVOID
+------------------------
+- Do NOT put "Sub-Region" before "World Region" in the Assignee Matrix header.
+- Do NOT add an "Assignee" or "Owner" column to the Precedence table (that
+  makes the parser think it is an Assignee Matrix table instead).
+- Do NOT store ownership only inside an image, PDF, whiteboard, or draw.io /
+  Gliffy diagram — the extension can only read HTML text tables.
+- Do NOT nest tables inside table cells (nested tables are ignored).
+- Do NOT leave "Primary Assignee" blank on any row (rows without a Primary
+  Assignee are skipped).
+
+
+CHECKLIST BEFORE YOU PUBLISH
+----------------------------
+[ ] Both tables are real Confluence tables (not screenshots or diagrams).
+[ ] Table 1 has exact columns: Rank | Component | Rationale
+[ ] Table 2 has exact columns in order:
+    Component | World Region | Sub-Region | Primary Assignee | Backup | Team | Availability | Notes
+[ ] Every row in Table 2 has a Component and Primary Assignee.
+[ ] Every Component has a global fallback row with World Region = * and Sub-Region = *.
+[ ] Any OOO person's Availability cell contains "OOO" (or "Out" / "Leave" / "Away").
+[ ] After publishing, open AssignFlow -> Confluence Source -> Fetch / Refresh
+    (or click Refresh in the extension) and confirm 0 unexpected warnings.
+
+
+--------------------------------------------------------------------------------
+Created by : Nikhil Kelzarkar
+--------------------------------------------------------------------------------

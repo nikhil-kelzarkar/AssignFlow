@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AssignFlow Settings</title>
+    <style>
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 32px auto; padding: 0 20px; color: #fafafa; background: #000; color-scheme: dark; }
+      h1 { font-size: 20px; margin-bottom: 6px; color: #fff; }
+      h2 { font-size: 15px; margin-top: 28px; margin-bottom: 8px; color: #fff; }
+      label { display: block; font-size: 12px; font-weight: 600; margin-top: 12px; color: #d4d4d8; }
+      input { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #3f3f46; border-radius: 6px; font-size: 13px; box-sizing: border-box; background: #0a0a0a; color: #fafafa; }
+      input:focus { outline: none; border-color: #3b82f6; }
+      .row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #d4d4d8; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
+      button { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+      button:hover { background: #3b82f6; }
+      button.sec { background: #18181b; color: #fafafa; border: 1px solid #3f3f46; }
+      button.sec:hover { background: #27272a; }
+      .status { font-size: 12px; color: #d4d4d8; margin-top: 10px; }
+      .box { margin-top: 14px; background: #0a0a0a; border: 1px solid #27272a; border-radius: 8px; padding: 12px 14px; font-size: 12px; color: #e4e4e7; }
+    </style>
+  </head>
+  <body>
+    <h1>AssignFlow Settings &amp; Self-Test</h1>
+    <p style="font-size:13px;color:#a1a1aa;">Uses your active logged-in browser session for Confluence and optional Jira REST API calls. No API tokens are stored.</p>
+
+    <label>Confluence Page URL <input id="confluenceUrl" type="url" placeholder="https://your-org.atlassian.net/wiki/spaces/QA/pages/123456" /></label>
+    <label>Confluence Page ID (optional) <input id="confluencePageId" type="text" placeholder="123456" /></label>
+    <label>Component CSS Selector <input id="componentSelector" type="text" /></label>
+    <label>World Region CSS Selector <input id="worldRegionSelector" type="text" /></label>
+    <label>Sub-Region CSS Selector <input id="subRegionSelector" type="text" /></label>
+    <label>Assignee Field CSS Selector <input id="assigneeSelector" type="text" /></label>
+
+    <div class="row"><input id="showInPageOverlay" type="checkbox" style="width:auto;margin:0;" /><span>Show floating Suggest Assignee overlay directly over Jira issues</span></div>
+    <div class="row"><input id="preferJiraApiAssign" type="checkbox" style="width:auto;margin:0;" /><span>Assign directly via Jira REST API (falls back to click + copy)</span></div>
+    <div class="row"><input id="showWorkloadHint" type="checkbox" style="width:auto;margin:0;" /><span>Show live open-bug count from Jira next to suggestions</span></div>
+    <div class="row"><input id="alwaysCheckFresh" type="checkbox" style="width:auto;margin:0;" /><span>Check Confluence freshness before every suggestion</span></div>
+    <div class="row"><input id="includeSecondaryComponents" type="checkbox" style="width:auto;margin:0;" /><span>Include secondary component owners as additional options</span></div>
+
+    <div class="actions">
+      <button id="save-btn" type="button">Save Settings</button>
+      <button id="test-cf-btn" class="sec" type="button">Test Confluence Connection</button>
+      <button id="export-btn" class="sec" type="button">Export Config JSON</button>
+      <button id="import-btn" class="sec" type="button">Import Config JSON</button>
+      <input id="import-file" type="file" accept="application/json" style="display:none;" />
+    </div>
+    <div id="status" class="status"></div>
+
+    <h2>Missing Rule Gaps</h2>
+    <div id="gaps-box" class="box">No gaps recorded yet.</div>
+    <div class="actions">
+      <button id="clear-gaps-btn" class="sec" type="button">Clear Gap Log</button>
+    </div>
+
+    <p style="margin-top:28px;padding-top:12px;border-top:1px solid #27272a;font-size:12px;color:#a1a1aa;">Created by : Nikhil Kelzarkar</p>
+
+    <script src="options.js"></script>
+  </body>
+</html>

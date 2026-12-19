@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AssignFlow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>AssignFlow</h1>
+        <p id="sync-meta" class="meta">Checking Confluence…</p>
+      </div>
+      <div class="head-btns">
+        <button id="pick-btn" class="btn-secondary" type="button">Pick</button>
+        <button id="refresh-btn" class="btn-secondary" type="button">Refresh</button>
+      </div>
+    </header>
+    <div id="diff-banner" class="diff hidden"></div>
+    <section class="fields">
+      <div class="field-row"><span class="label">Components</span><span id="field-components" class="value">—</span></div>
+      <div class="field-row"><span class="label">World Region</span><span id="field-world" class="value">—</span></div>
+      <div class="field-row"><span class="label">Sub-Region</span><span id="field-sub" class="value">—</span></div>
+    </section>
+    <main id="suggestions-list" class="suggestions"></main>
+    <footer class="footer">
+      <a href="options.html" target="_blank" rel="noreferrer">Options, Self-Test &amp; Gaps</a>
+      <span class="credit">Created by : Nikhil Kelzarkar</span>
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
